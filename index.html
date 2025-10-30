@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GYMFY - Golden Fitness Hub</title>
+<style>
+/* ===== Global ===== */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth;}
+body{background:#0a0a0a;color:#fff;overflow-x:hidden;}
+
+/* ===== Navbar ===== */
+nav{position:fixed;top:0;width:100%;padding:20px 8%;display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,0.8);backdrop-filter:blur(8px);z-index:10;transition:0.4s;}
+nav.scrolled{background:rgba(10,10,10,0.95);box-shadow:0 3px 15px rgba(255,215,0,0.3);}
+nav h1{color:#FFD700;font-weight:800;font-size:1.8rem;cursor:pointer;transition:0.3s;}
+nav h1:hover{color:#FFA500;text-shadow:0 0 20px #FFD700;}
+nav ul{list-style:none;display:flex;gap:30px;align-items:center;}
+nav ul li a{text-decoration:none;color:#fff;font-weight:600;position:relative;transition:0.3s;}
+nav ul li a::after{content:"";position:absolute;bottom:-5px;left:0;width:0;height:2px;background:linear-gradient(90deg,#FFD700,#FFA500);transition:0.4s;}
+nav ul li a:hover::after{width:100%;}
+
+/* ===== Join Now Button ===== */
+nav .join-btn{
+  background:linear-gradient(90deg,#FFD700,#FFA500);
+  color:#111;
+  padding:10px 25px;
+  border-radius:30px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+  margin-left:20px;
+  box-shadow:0 0 15px rgba(255,215,0,0.7);
+  animation:glowPulse 2s infinite ease-in-out;
+}
+nav .join-btn:hover{transform:scale(1.1);}
+@keyframes glowPulse{
+  0%{box-shadow:0 0 8px rgba(255,215,0,0.5);}
+  50%{box-shadow:0 0 20px rgba(255,215,0,1);}
+  100%{box-shadow:0 0 8px rgba(255,215,0,0.5);}
+}
+
+/* ===== Hero ===== */
+.hero{
+  height:100vh;
+  background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+  url('https://images.unsplash.com/photo-1734668486909-4637ecd66408?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=2070') no-repeat center/cover;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;
+}
+.hero-content{position:relative;z-index:2;animation:fadeIn 2s ease;}
+.hero h2{font-size:3.5rem;color:#FFD700;text-transform:uppercase;margin-bottom:15px;animation:fadeInDown 2s ease;}
+.hero p{font-size:1.2rem;color:#eee;margin-bottom:25px;animation:fadeInUp 2s ease;}
+.hero button{background:linear-gradient(90deg,#FFD700,#FFA500);border:none;color:#111;font-weight:bold;padding:15px 40px;border-radius:40px;cursor:pointer;transition:0.4s;box-shadow:0 0 25px rgba(255,215,0,0.6);}
+.hero button:hover{background:linear-gradient(90deg,#FFA500,#FFD700);transform:scale(1.1);box-shadow:0 0 35px #FFD700;}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-50px);}to{opacity:1;transform:translateY(0);} }
+@keyframes fadeInUp{from{opacity:0;transform:translateY(50px);}to{opacity:1;transform:translateY(0);} }
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;} }
+
+/* ===== Plans ===== */
+.plans{padding:100px 10%;background:#111;text-align:center;}
+.plans h2{color:#FFD700;font-size:2.5rem;margin-bottom:40px;}
+.plan-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;}
+.plan{background:linear-gradient(145deg,#1a1a1a,#0e0e0e);border:2px solid rgba(255,215,0,0.3);border-radius:20px;padding:25px;box-shadow:0 0 20px rgba(255,215,0,0.1);transition:0.3s;cursor:pointer;}
+.plan:hover{transform:scale(1.1);box-shadow:0 0 30px rgba(255,215,0,0.6);}
+.plan h3{color:#FFA500;font-size:1.5rem;margin-bottom:10px;}
+.plan p{color:#ddd;margin:8px 0;}
+.plan button{background:linear-gradient(90deg,#FFD700,#FFA500);border:none;color:#111;font-weight:bold;padding:10px 25px;border-radius:30px;cursor:pointer;transition:0.3s;margin-top:10px;}
+.plan button:hover{transform:scale(1.1);}
+
+/* ===== Trainers ===== */
+.trainers{padding:80px 10%;background:#0a0a0a;text-align:center;}
+.trainers h2{color:#FFD700;font-size:2.5rem;margin-bottom:40px;}
+.trainer-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;}
+.trainer{background:#111;border-radius:15px;overflow:hidden;border:2px solid rgba(255,215,0,0.3);}
+.trainer img{width:100%;height:300px;object-fit:cover;filter:grayscale(40%);transition:0.4s;}
+.trainer:hover img{filter:grayscale(0);transform:scale(1.05);}
+.trainer h3{color:#FFA500;margin-top:10px;}
+.trainer p{color:#ddd;margin-bottom:15px;}
+
+/* ===== Stats ===== */
+.stats{padding:80px 10%;background:#111;text-align:center;display:flex;justify-content:space-around;flex-wrap:wrap;gap:30px;}
+.stat{background:#1a1a1a;padding:40px 30px;border-radius:20px;box-shadow:0 0 20px rgba(255,215,0,0.1);}
+.stat h3{font-size:2.5rem;color:#FFD700;}
+.stat p{color:#ddd;margin-top:10px;font-size:1.2rem;}
+
+/* ===== Testimonials ===== */
+.testimonials{padding:80px 10%;background:#0a0a0a;text-align:center;}
+.testimonials h2{color:#FFD700;font-size:2.5rem;margin-bottom:40px;}
+.testimonial-wrapper{position:relative;max-width:800px;margin:auto;overflow:hidden;}
+.testimonial-box{display:flex;transition:0.5s;}
+.testimonial{min-width:100%;background:#111;padding:25px;border-radius:15px;box-shadow:0 0 20px rgba(255,215,0,0.1);margin:0 10px;}
+.testimonial p{font-style:italic;color:#ddd;margin-bottom:15px;}
+.testimonial h4{color:#FFA500;text-align:right;}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);font-size:2rem;color:#FFD700;background:rgba(0,0,0,0.5);padding:10px;cursor:pointer;border-radius:50%;user-select:none;}
+.arrow:hover{background:rgba(255,215,0,0.8);color:#111;}
+.arrow-left{left:10px;}
+.arrow-right{right:10px;}
+
+/* ===== Gallery ===== */
+.gallery{padding:80px 10%;background:#111;text-align:center;}
+.gallery h2{color:#FFD700;font-size:2.5rem;margin-bottom:40px;}
+.gallery-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;}
+.gallery-box img{width:100%;height:200px;object-fit:cover;border-radius:15px;transition:0.3s;}
+.gallery-box img:hover{transform:scale(1.05);filter:brightness(1.1);}
+
+/* ===== Contact ===== */
+.contact{background:#000;padding:80px 10%;text-align:center;color:#fff;}
+.contact h2{font-size:2.5rem;margin-bottom:20px;}
+form{background:#111;padding:30px;border-radius:20px;max-width:600px;margin:auto;box-shadow:0 5px 20px rgba(0,0,0,0.3);}
+input,select,textarea{width:100%;padding:12px;margin:10px 0;border-radius:8px;border:1px solid #ccc;font-size:1rem;background:#222;color:#fff;}
+form button{
+  background:linear-gradient(90deg,#FFD700,#FFA500);
+  color:#111;
+  border:none;
+  padding:12px 30px;
+  border-radius:30px;
+  cursor:pointer;
+  font-weight:bold;
+  transition:0.3s;
+  box-shadow:0 0 15px rgba(255,215,0,0.6);
+  animation:glowPulse 2s infinite ease-in-out;
+}
+form button:hover{transform:scale(1.1);}
+
+/* ===== Existing inline thankYouCard (kept for compatibility) ===== */
+#thankYouCard {
+  display:none;
+}
+
+/* ===== New Thank-You Popup (overlay, black background) ===== */
+#thankYouPopup {
+  display: none;            /* hidden by default */
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+#thankYouPopup.visible { display:flex; }
+#thankYouPopup .popup-box {
+  background: #000;
+  color: #fff;
+  padding: 26px 36px;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.04);
+  max-width: 90%;
+  font-size: 1.05rem;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+/* ===== Footer ===== */
+footer{background:#000;color:#888;text-align:center;padding:20px;font-size:0.9rem;}
+footer .social-icons{margin-top:10px;}
+footer .social-icons a{margin:0 10px;display:inline-block;transition:0.3s;}
+footer .social-icons a img{width:26px;height:26px;transition:0.3s;filter:none;}
+footer .social-icons a:hover img{filter:drop-shadow(0 0 10px #FFD700);}
+
+/* ===== Responsive ===== */
+@media(max-width:768px){
+  nav ul{display:none;}
+  .hero h2{font-size:2rem;}
+  .trainer img{height:250px;}
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <h1>GYMFY+</h1>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#plans">Plans</a></li>
+    <li><a href="#trainers">Trainers</a></li>
+    <li><a href="#stats">Stats</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="join-btn" onclick="scrollToContact()">Join Now</button>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h2>Lift. Sweat. Transform.</h2>
+    <p>Golden fitness for a stronger, healthier you</p>
+    <button onclick="scrollToPlans()">Get Started</button>
+  </div>
+</section>
+
+<section class="plans" id="plans">
+  <h2>Membership Plans</h2>
+  <div class="plan-box">
+    <div class="plan" onclick="scrollToContact('Basic - ₹799/month')">
+      <h3>Basic</h3>
+      <p>₹799/month - Gym Access</p>
+      <button>Join</button>
+    </div>
+    <div class="plan" onclick="scrollToContact('Pro - ₹1499/month')">
+      <h3>Pro</h3>
+      <p>₹1499/month - Trainer + Diet Plan</p>
+      <button>Join</button>
+    </div>
+    <div class="plan" onclick="scrollToContact('Elite - ₹2499/month')">
+      <h3>Elite</h3>
+      <p>₹2499/month - Personal Coach & Full Access</p>
+      <button>Join</button>
+    </div>
+  </div>
+</section>
+
+<section class="trainers" id="trainers">
+  <h2>Meet Our Trainers</h2>
+  <div class="trainer-box">
+    <div class="trainer">
+      <img src="https://images.unsplash.com/photo-1584952811565-c4c4031805a8" alt="">
+      <h3>Swapnil Chauhan</h3>
+      <p>Strength & Conditioning Coach</p>
+    </div>
+    <div class="trainer">
+      <img src="https://images.unsplash.com/photo-1750698545009-679820502908" alt="">
+      <h3>Rohan Patil</h3>
+      <p>Bodybuilding Expert</p>
+    </div>
+    <div class="trainer">
+      <img src="https://media.istockphoto.com/id/1130800242/photo/portrait-of-confident-young-woman-standing-at-the-gym.jpg?s=1024x1024&w=is&k=20&c=H0aMrQ4gfRAT6ch7XZcAVVtb2Yml4V5Y2QfBAKPgZzs=" alt="">
+      
+      <h3>Priya Sharma</h3>
+      <p>Yoga & Wellness Trainer</p>
+    </div>
+  </div>
+</section>
+
+<section class="stats" id="stats">
+  <div class="stat"><h3 id="clients">0</h3><p>Clients</p></div>
+  <div class="stat"><h3 id="hours">0</h3><p>Hours of Training</p></div>
+  <div class="stat"><h3 id="trainersCount">0</h3><p>Expert Trainers</p></div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <h2>What Our Clients Say</h2>
+  <div class="testimonial-wrapper">
+    <div class="testimonial-box">
+      <div class="testimonial"><p>"Amazing transformation!"</p><h4>- Ananya Singh</h4></div>
+      <div class="testimonial"><p>"Best gym experience ever."</p><h4>- Rahul Sharma</h4></div>
+      <div class="testimonial"><p>"Professional trainers!"</p><h4>- Priya Joshi</h4></div>
+    </div>
+    <div class="arrow arrow-left" onclick="prevTestimonial()">&#10094;</div>
+    <div class="arrow arrow-right" onclick="nextTestimonial()">&#10095;</div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <h2>Gallery</h2>
+  <div class="gallery-box">
+    <img src=" https://media.istockphoto.com/id/1482811675/photo/fitness-gym-health-club.jpg?s=1024x1024&w=is&k=20&c=SOM77MAldpV-6jQaqs9aw9UxIG1hA2pWslHxaYrWMV0=" alt="">
+    <img src=" https://media.istockphoto.com/id/1482812271/photo/fitness-gym-health-club.jpg?s=1024x1024&w=is&k=20&c=u7f_8wlZ-WBoABGsq03nFzCLak9gKg2Hz8ps00CdQl8=" alt="">
+    <img src=" https://media.istockphoto.com/id/1136639807/photo/treadmill-in-gym.jpg?s=1024x1024&w=is&k=20&c=JBULl9MPyAiox9VJeHs8RITQi-hoHxb8wGZTu9L1ZFE=" alt="">
+    <img src=" https://media.istockphoto.com/id/1213615970/photo/gym-background-fitness-weight-equipment-on-empty-dark-floor.jpg?s=1024x1024&w=is&k=20&c=jx2fY4Rn-hGEzRQF0vGPHDmqXAyyQMzn_UjKYSl5r1Y=" alt="">
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Get in Touch</h2>
+  <form id="contactForm">
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email Address" required>
+    <input type="tel" name="phone" placeholder="Phone Number" required>
+    <select id="planSelect" name="plan" required>
+      <option value="">Select a Plan</option>
+      <option>Basic - ₹799/month</option>
+      <option>Pro - ₹1499/month</option>
+      <option>Elite - ₹2499/month</option>
+    </select>
+    <textarea name="message" rows="4" placeholder="Your Fitness Goals or Message"></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+
+  <!-- kept original small card in case needed (hidden by default) -->
+  <div id="thankYouCard" style="display:none;">✅ Thank you! Our team will contact you soon.</div>
+</section>
+
+<!-- NEW: Overlay popup (only added, does not remove anything) -->
+<div id="thankYouPopup" aria-hidden="true">
+  <div class="popup-box" role="dialog" aria-modal="true">
+    Thank you! Our team will contact you soon.
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 GYMFY | Strength, Passion & Golden Fitness 💪</p>
+  <div class="social-icons">
+    <a href="https://instagram.com" target="_blank"><img src="https://img.icons8.com/color/48/instagram-new.png" alt="instagram"/></a>
+    <a href="https://facebook.com" target="_blank"><img src="https://img.icons8.com/color/48/facebook-new.png" alt="facebook"/></a>
+    <a href="https://youtube.com" target="_blank"><img src="https://img.icons8.com/color/48/youtube-play.png" alt="youtube"/></a>
+  </div>
+</footer>
+
+<script>
+/* ===== small unchanged helpers (nav scroll, counters, testimonials) ===== */
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);});
+function scrollToPlans(){document.getElementById('plans').scrollIntoView({behavior:'smooth'});}
+function scrollToContact(planName){
+  document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+  if(planName){document.getElementById('planSelect').value=planName;}
+}
+
+/* counters (same behavior) */
+const counters=[{id:'clients',target:1200},{id:'hours',target:5000},{id:'trainersCount',target:10}];
+counters.forEach(c=>{
+  let cur=0;
+  const el=document.getElementById(c.id);
+  if(!el) return;
+  const inc=Math.ceil(c.target/200);
+  const interval=setInterval(()=>{
+    cur+=inc;
+    if(cur>=c.target){el.textContent=c.target;clearInterval(interval);}
+    else{el.textContent=cur;}
+  },10);
+});
+
+/* testimonials (same behavior) */
+let currentTestimonial=0;
+const testimonialBox=document.querySelector('.testimonial-box');
+const totalTestimonials=testimonialBox ? testimonialBox.children.length : 0;
+function showTestimonial(i){ if(!testimonialBox) return; testimonialBox.style.transform=`translateX(-${i*100}%)`; }
+function nextTestimonial(){ if(!totalTestimonials) return; currentTestimonial=(currentTestimonial+1)%totalTestimonials; showTestimonial(currentTestimonial); }
+function prevTestimonial(){ if(!totalTestimonials) return; currentTestimonial=(currentTestimonial-1+totalTestimonials)%totalTestimonials; showTestimonial(currentTestimonial); }
+
+/* ======= Google Sheets integration + popup logic ======= */
+/* NOTE: I did not remove or change any of your original sections.
+   I only added a new overlay #thankYouPopup and JS to show it after successful submit.
+*/
+const form = document.getElementById('contactForm');
+const thankYouPopup = document.getElementById('thankYouPopup');
+// keep your original Sheets URL (unchanged)
+const scriptURL = 'https://script.google.com/macros/s/AKfycbxUuZjrdnhjkSnvLPyYKiUtGCbREdfJjwwp30tav3evhaIpPP2EwWTZEHdQxrCL0ouv/exec';
+
+if(form){
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    // submit to Google Sheets
+    fetch(scriptURL, { method:'POST', body:new FormData(form) })
+      .then(response => response.text())
+      .then(() => {
+        // reset form
+        form.reset();
+        // show centered black popup overlay
+        if(thankYouPopup){
+          thankYouPopup.classList.add('visible');
+          thankYouPopup.setAttribute('aria-hidden','false');
+          // auto-hide after 4.5 seconds
+          setTimeout(()=> {
+            thankYouPopup.classList.remove('visible');
+            thankYouPopup.setAttribute('aria-hidden','true');
+          }, 4500);
+        }
+      })
+      .catch(error => {
+        alert('Oops! Something went wrong: ' + (error && error.message ? error.message : error));
+      });
+  });
+}
+
+/* Allow closing popup by clicking outside content or pressing Escape */
+if(thankYouPopup){
+  thankYouPopup.addEventListener('click', (ev) => {
+    if(ev.target === thankYouPopup){
+      thankYouPopup.classList.remove('visible');
+      thankYouPopup.setAttribute('aria-hidden','true');
+    }
+  });
+  document.addEventListener('keydown', (ev) => {
+    if(ev.key === 'Escape' && thankYouPopup.classList.contains('visible')){
+      thankYouPopup.classList.remove('visible');
+      thankYouPopup.setAttribute('aria-hidden','true');
+    }
+  });
+}
+</script>
+</body>
+</html>
